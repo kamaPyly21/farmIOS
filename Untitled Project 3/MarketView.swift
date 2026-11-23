@@ -279,13 +279,14 @@ struct MarketView: View {
             }
             .buttonStyle(.borderedProminent)
             .disabled(
-                !market.agreed || !canSellOrder(order)
+                market.phase != .waiting || !canSellOrder(order)
             )
-            if !market.agreed {
-                Text("Сначала договорись о цене.")
-                    .font(.caption)
-                    .foregroundColor(.secondary)
-            }
+            Text(
+                "Можно принять предложение покупателя "
+                + "или продолжить торг."
+            )
+            .font(.caption)
+            .foregroundColor(.secondary)
             
             if !canSellOrder(order) {
                 Text("Не хватает товаров для заказа.")

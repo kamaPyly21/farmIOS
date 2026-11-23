@@ -433,25 +433,376 @@ final class GameScene: SKScene {
 
     func makeWorkerNode() -> SKNode {
         let root = SKNode()
+
+        let outline = UIColor(
+            red: 0.27,
+            green: 0.20,
+            blue: 0.13,
+            alpha: 1
+        )
+
+        let skin = UIColor(
+            red: 0.96,
+            green: 0.79,
+            blue: 0.62,
+            alpha: 1
+        )
+
+        let shirt = UIColor(
+            red: 0.65,
+            green: 0.75,
+            blue: 0.43,
+            alpha: 1
+        )
+
+        let denim = UIColor(
+            red: 0.25,
+            green: 0.43,
+            blue: 0.64,
+            alpha: 1
+        )
+
+        let straw = UIColor(
+            red: 0.91,
+            green: 0.76,
+            blue: 0.40,
+            alpha: 1
+        )
+
+        let boots = UIColor(
+            red: 0.37,
+            green: 0.26,
+            blue: 0.18,
+            alpha: 1
+        )
+
+        func part(
+            width: CGFloat,
+            height: CGFloat,
+            radius: CGFloat,
+            color: UIColor,
+            x: CGFloat,
+            y: CGFloat,
+            z: CGFloat
+        ) -> SKShapeNode {
+            let node = SKShapeNode(
+                rectOf: CGSize(width: width, height: height),
+                cornerRadius: radius
+            )
+
+            node.fillColor = color
+            node.strokeColor = outline
+            node.lineWidth = 1.3
+            node.position = CGPoint(x: x, y: y)
+            node.zPosition = z
+
+            return node
+        }
+
+        // Тень не подпрыгивает вместе с работником.
+        let shadow = SKShapeNode(
+            ellipseOf: CGSize(width: 32, height: 9)
+        )
+        shadow.fillColor = UIColor.black.withAlphaComponent(0.14)
+        shadow.strokeColor = .clear
+        shadow.position = CGPoint(x: 0, y: -19)
+        shadow.zPosition = -1
+        root.addChild(shadow)
+
+        // Сохраняем узел для поворота и анимации работы.
         let flip = SKNode()
         flip.name = "flip"
         root.addChild(flip)
-        let shadow = SKShapeNode(ellipseOf: CGSize(width: 26, height: 8))
-        shadow.fillColor = UIColor.black.withAlphaComponent(0.12)
-        shadow.strokeColor = .clear
-        shadow.position = CGPoint(x: 0, y: -16)
-        root.addChild(shadow)
-        flip.addChild(legs([-4, 4], top: -8, bottom: -15, color: ink, width: 3.5))
-        flip.addChild(rect(18, 22, UIColor(red: 0.25, green: 0.45, blue: 0.75, alpha: 1), r: 5))
-        let head = circle(8, UIColor(red: 0.96, green: 0.80, blue: 0.65, alpha: 1))
-        head.position = CGPoint(x: 0, y: 19)
-        flip.addChild(head)
-        let brim = ellipse(30, 9, UIColor(red: 0.92, green: 0.80, blue: 0.40, alpha: 1), line: 2)
-        brim.position = CGPoint(x: 0, y: 25)
+
+        // Штанины и сапоги.
+        for x: CGFloat in [-5, 5] {
+            flip.addChild(
+                part(
+                    width: 8,
+                    height: 12,
+                    radius: 2,
+                    color: denim,
+                    x: x,
+                    y: -10,
+                    z: 0
+                )
+            )
+
+            flip.addChild(
+                part(
+                    width: 10,
+                    height: 8,
+                    radius: 2,
+                    color: boots,
+                    x: x + 1,
+                    y: -17,
+                    z: 1
+                )
+            )
+        }
+
+        // Рукава и кисти.
+        for x: CGFloat in [-12, 12] {
+            let sleeve = part(
+                width: 8,
+                height: 16,
+                radius: 3,
+                color: shirt,
+                x: x,
+                y: 2,
+                z: 1
+            )
+
+            sleeve.zRotation = x < 0 ? -0.12 : 0.12
+            flip.addChild(sleeve)
+
+            flip.addChild(
+                part(
+                    width: 6,
+                    height: 7,
+                    radius: 3,
+                    color: skin,
+                    x: x,
+                    y: -7,
+                    z: 4
+                )
+            )
+        }
+
+        // Рубашка.
+        flip.addChild(
+            part(
+                width: 21,
+                height: 23,
+                radius: 5,
+                color: shirt,
+                x: 0,
+                y: 2,
+                z: 2
+            )
+        )
+
+        // Нижняя часть комбинезона.
+        flip.addChild(
+            part(
+                width: 21,
+                height: 12,
+                radius: 3,
+                color: denim,
+                x: 0,
+                y: -5,
+                z: 3
+            )
+        )
+
+        // Нагрудник.
+        flip.addChild(
+            part(
+                width: 13,
+                height: 14,
+                radius: 2,
+                color: denim,
+                x: 0,
+                y: 3,
+                z: 4
+            )
+        )
+
+        // Лямки и металлические пуговицы.
+        for x: CGFloat in [-7, 7] {
+            flip.addChild(
+                part(
+                    width: 4,
+                    height: 12,
+                    radius: 1,
+                    color: denim,
+                    x: x,
+                    y: 8,
+                    z: 4
+                )
+            )
+
+            let button = SKShapeNode(circleOfRadius: 1.2)
+            button.fillColor = straw
+            button.strokeColor = .clear
+            button.position = CGPoint(x: x, y: 5)
+            button.zPosition = 5
+            flip.addChild(button)
+        }
+
+        // Карман на груди.
+        flip.addChild(
+            part(
+                width: 7,
+                height: 6,
+                radius: 1,
+                color: UIColor(
+                    red: 0.34,
+                    green: 0.53,
+                    blue: 0.73,
+                    alpha: 1
+                ),
+                x: 0,
+                y: 1,
+                z: 5
+            )
+        )
+
+        // Шея.
+        flip.addChild(
+            part(
+                width: 7,
+                height: 6,
+                radius: 2,
+                color: skin,
+                x: 0,
+                y: 16,
+                z: 3
+            )
+        )
+
+        // Уши.
+        for x: CGFloat in [-9, 9] {
+            flip.addChild(
+                part(
+                    width: 5,
+                    height: 6,
+                    radius: 2,
+                    color: skin,
+                    x: x,
+                    y: 23,
+                    z: 4
+                )
+            )
+        }
+
+        // Голова.
+        flip.addChild(
+            part(
+                width: 19,
+                height: 21,
+                radius: 8,
+                color: skin,
+                x: 0,
+                y: 24,
+                z: 5
+            )
+        )
+
+        // Волосы по бокам.
+        let hair = UIColor(
+            red: 0.40,
+            green: 0.26,
+            blue: 0.15,
+            alpha: 1
+        )
+
+        for x: CGFloat in [-8, 8] {
+            flip.addChild(
+                part(
+                    width: 4,
+                    height: 7,
+                    radius: 1,
+                    color: hair,
+                    x: x,
+                    y: 29,
+                    z: 6
+                )
+            )
+        }
+
+        // Глаза.
+        for x: CGFloat in [-3.5, 4] {
+            let eye = SKShapeNode(circleOfRadius: 1.1)
+            eye.fillColor = outline
+            eye.strokeColor = .clear
+            eye.position = CGPoint(x: x, y: 24)
+            eye.zPosition = 7
+            flip.addChild(eye)
+        }
+
+        // Улыбка.
+        let smilePath = CGMutablePath()
+        smilePath.move(to: CGPoint(x: -2.5, y: 19.5))
+        smilePath.addQuadCurve(
+            to: CGPoint(x: 3.5, y: 19.5),
+            control: CGPoint(x: 0.5, y: 17)
+        )
+
+        let smile = SKShapeNode(path: smilePath)
+        smile.strokeColor = outline
+        smile.lineWidth = 1
+        smile.lineCap = .round
+        smile.zPosition = 7
+        flip.addChild(smile)
+
+        // Верх соломенной шляпы.
+        flip.addChild(
+            part(
+                width: 21,
+                height: 14,
+                radius: 5,
+                color: straw,
+                x: 0,
+                y: 38,
+                z: 8
+            )
+        )
+
+        // Лента на шляпе.
+        flip.addChild(
+            part(
+                width: 21,
+                height: 4,
+                radius: 1,
+                color: boots,
+                x: 0,
+                y: 33,
+                z: 9
+            )
+        )
+
+        // Широкие поля.
+        let brim = SKShapeNode(
+            ellipseOf: CGSize(width: 36, height: 9)
+        )
+        brim.fillColor = straw
+        brim.strokeColor = outline
+        brim.lineWidth = 1.5
+        brim.position = CGPoint(x: 0, y: 31)
+        brim.zPosition = 10
         flip.addChild(brim)
-        let dome = ellipse(16, 10, UIColor(red: 0.92, green: 0.80, blue: 0.40, alpha: 1), line: 2)
-        dome.position = CGPoint(x: 0, y: 29)
-        flip.addChild(dome)
+
+        // Небольшая садовая лопатка.
+        flip.addChild(
+            part(
+                width: 3,
+                height: 15,
+                radius: 1,
+                color: boots,
+                x: 15,
+                y: -8,
+                z: 3
+            )
+        )
+
+        flip.addChild(
+            part(
+                width: 8,
+                height: 10,
+                radius: 3,
+                color: UIColor(
+                    red: 0.64,
+                    green: 0.69,
+                    blue: 0.71,
+                    alpha: 1
+                ),
+                x: 15,
+                y: -19,
+                z: 3
+            )
+        )
+
         return root
     }
 

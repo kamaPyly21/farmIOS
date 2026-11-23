@@ -63,7 +63,7 @@ final class MarketState: ObservableObject {
 
     private let names = [
         "Трамп", "Мелстрой", "Камиль",
-        "Рустам", "Илон Маск", "Товарищ Майор", "Тимур"
+        "Рустам", "Илон Маск", "Товарищ Майор", "Тимур", "Самира", "Эмилия", "Алиса", "Руслан", "Байден"
     ]
 
     private init() {}
@@ -425,12 +425,9 @@ final class MarketState: ObservableObject {
                 "Дорого. Могу предложить "
                 + "\(counterOffer) монет."
         } else {
-            beginLeaving(
-                angry: true,
-                message:
-                    "Я больше не буду торговаться. До свидания!",
-                now: Date()
-            )
+            message =
+                "\(counterOffer) монет — моё последнее предложение. "
+                + "Согласны?"
         }
     }
   
@@ -441,9 +438,8 @@ final class MarketState: ObservableObject {
         update()
 
         guard phase == .waiting,
-              agreed,
-              let currentOrder = order else {
-            return
+          let currentOrder = order else {
+        return
         }
 
         let farm = GameState.shared
