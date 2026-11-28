@@ -275,34 +275,6 @@ extension GameScene {
 
     // MARK: - Внешний вид
 
-    func makeStockkeeperNode() -> SKNode {
-        let root = makeWorkerNode()
-
-        // У существующего работника тело —
-        // прямоугольник 18 × 22 внутри узла flip.
-        if let flip = root.childNode(withName: "flip") {
-            for child in flip.children {
-                guard let shape = child as? SKShapeNode,
-                      let path = shape.path else {
-                    continue
-                }
-
-                let bounds = path.boundingBox
-
-                if abs(bounds.width - 18) < 0.5,
-                   abs(bounds.height - 22) < 0.5 {
-                    shape.fillColor = UIColor(
-                        red: 0.24,
-                        green: 0.60,
-                        blue: 0.32,
-                        alpha: 1
-                    )
-                }
-            }
-        }
-
-        return root
-    }
 
     func showStockkeeperTool(
         _ keeper: WorkerRef,
