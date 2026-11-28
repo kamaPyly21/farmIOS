@@ -49,6 +49,7 @@
 ## Известные ограничения
 - Только iOS.
 - Сохранение локальное.
+- каждые 7 дней надо переустанавливать(правила Apple).
 
 ## Скриншоты
 <img width="1290" height="2796" alt="Screenshot iPhone 15 Pro Max 28 11 2026 at 14 11 25" src="https://github.com/user-attachments/assets/5c51c127-9e92-4982-9ebb-6e66837b3e5d" />
