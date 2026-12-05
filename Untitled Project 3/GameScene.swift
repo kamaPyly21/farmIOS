@@ -1,6 +1,10 @@
 import SpriteKit
 import UIKit
-
+private struct SavedPlot: Codable {
+    let plotIndex: Int
+    let cropRawValue: String
+    let plantedAtTimestamp: TimeInterval
+}
 final class Plot {
     let node = SKNode()
     let plant = SKNode()
@@ -41,6 +45,7 @@ final class GameScene: SKScene {
 
     var animals: [AnimalRef] = []
     var plots: [Plot] = []
+    private let plotsSaveKey = "savedFarmPlots"
     var workers: [WorkerRef] = []
     var stockkeepers: [WorkerRef] = []
     var reservedAnimals = Set<ObjectIdentifier>()
@@ -85,6 +90,7 @@ final class GameScene: SKScene {
 
         buildGround()
         buildFields()
+        restorePlots()
         for t in AnimalType.allCases { buildPen(t) }
         buildPond()
         buildGrass()
@@ -304,7 +310,8 @@ final class GameScene: SKScene {
             state.growAllRequested = false
             for p in plots where p.crop != nil && !p.ripe { p.plantedAt = -1_000_000 }
         }
-
+        
+       
         updateCrops()
         updateAnimals(dt)
         updateWorkers()
@@ -323,6 +330,68 @@ final class GameScene: SKScene {
                 lockNodes[key]?.run(.sequence([.fadeOut(withDuration: 0.4), .removeFromParent()]))
                 lockNodes[key] = nil
             }
+        }
+    }
+    func savePlots() {
+        let savedPlots = plots.enumerated().compactMap { index, plot -> SavedPlot? in
+            guard let crop = plot.crop else { return nil }
+
+            let speed = max(state.gameSpeed, 0.01)
+            let elapsed = max(0, gameTime - plot.plantedAt)
+
+            let plantedAtTimestamp =
+                Date().timeIntervalSince1970 - elapsed / speed
+
+            return SavedPlot(
+                plotIndex: index,
+                cropRawValue: crop.rawValue,
+                plantedAtTimestamp: plantedAtTimestamp
+            )
+        }
+
+        do {
+            let data = try JSONEncoder().encode(savedPlots)
+            UserDefaults.standard.set(data, forKey: plotsSaveKey)
+        } catch {
+            print("Ошибка сохранения грядок: \(error)")
+        }
+    }
+    func restorePlots() {
+        guard
+            let data = UserDefaults.standard.data(forKey: plotsSaveKey),
+            let savedPlots = try? JSONDecoder().decode(
+                [SavedPlot].self,
+                from: data
+            )
+        else {
+            return
+        }
+
+        for saved in savedPlots {
+            guard
+                plots.indices.contains(saved.plotIndex),
+                let crop = Crop(rawValue: saved.cropRawValue)
+            else {
+                continue
+            }
+
+            let plot = plots[saved.plotIndex]
+
+            let elapsedWallTime = max(
+                0,
+                Date().timeIntervalSince1970 - saved.plantedAtTimestamp
+            )
+
+            let elapsedGameTime = elapsedWallTime * max(state.gameSpeed, 0.01)
+
+            plot.crop = crop
+            plot.plantedAt = gameTime - elapsedGameTime
+            plot.ripe = false
+
+            plot.plant.addChild(makePlantVisual(crop))
+            plot.plant.setScale(0.3)
+
+            lastCrop = crop
         }
     }
 
@@ -1181,6 +1250,8 @@ final class GameScene: SKScene {
         p.plant.removeAllChildren()
         p.plant.addChild(makePlantVisual(crop))
         p.plant.setScale(0.3)
+        
+        savePlots()
     }
 
     func harvest(p: Plot) {
@@ -1194,6 +1265,8 @@ final class GameScene: SKScene {
         p.ripe = false
         p.plant.removeAllActions()
         p.plant.removeAllChildren()
+        
+        savePlots()
     }
 
     func spawnProduct(_ a: AnimalRef) {
