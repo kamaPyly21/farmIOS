@@ -434,7 +434,7 @@ final class GameState: ObservableObject {
     }
 
     func spend(_ amount: Int) -> Bool {
-        guard coins >= amount else { return false }
+        guard amount > 0, coins >= amount else { return false }
         coins -= amount
         save()
         return true
