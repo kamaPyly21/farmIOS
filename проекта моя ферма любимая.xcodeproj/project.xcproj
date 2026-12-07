@@ -12,8 +12,18 @@
   },
   "files": [
     { "kind": "folder", "path": "Untitled Project 3", "target-membership": [ "проекта моя ферма любимая" ] },
-    { "kind": "folder", "path": "Untitled Project 3UntTests" },
     {
+      "kind": "folder",
+      "path": "Untitled Project 3UntTests",
+      "membership-exceptions": [
+        {
+          "target": "проекта моя ферма любимаяUntTests",
+          "inclusions": [
+            "GameStateTests.swift",
+          ],
+        },
+      ],
+    }, {
       "kind": "group",
       "name": "Products",
       "children": [
@@ -95,6 +105,8 @@
         "DEVELOPMENT_TEAM": "GHY4ZGDA37",
         "GENERATE_INFOPLIST_FILE": "YES",
         "MARKETING_VERSION": "1.0",
+        "MTL_ENABLE_DEBUG_INFO[config=Debug]": "",
+        "MTL_ENABLE_DEBUG_INFO[config=Debug][arch=*]": "",
         "PRODUCT_BUNDLE_IDENTIFIER": "com.fermaPixel.Untitled-Project-3UntTests",
         "PRODUCT_NAME": "$(TARGET_NAME)",
         "SDKROOT": "iphoneos",

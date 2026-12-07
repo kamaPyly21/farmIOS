@@ -1,5 +1,5 @@
 import XCTest
-@testable import Untitled_Project_3
+@testable import проекта_моя_ферма_любимая
 
 // Если Xcode не находит модуль, замените имя в @testable import
 // на название таргета игры (пробелы заменяются на «_»).
