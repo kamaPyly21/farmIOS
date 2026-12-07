@@ -11,22 +11,22 @@
     ],
   },
   "files": [
-    { "kind": "folder", "path": "Untitled Project 3", "target-membership": [ "Untitled Project 3" ] },
+    { "kind": "folder", "path": "Untitled Project 3", "target-membership": [ "проекта моя ферма любимая" ] },
     { "kind": "folder", "path": "Untitled Project 3UntTests" },
     {
       "kind": "group",
       "name": "Products",
       "children": [
-        { "path": "<PRODUCTS>/Untitled Project 3.app", "id": "000000000000000000000120", "type": "wrapper.application", "index": false },
-        { "path": "<PRODUCTS>/Untitled Project 3UntTests.xctest", "id": "8EF0FC8830BAEABF00CBD62D", "type": "wrapper.cfbundle", "index": false },
+        { "path": "<PRODUCTS>/проекта моя ферма любимая.app", "id": "000000000000000000000120", "type": "wrapper.application", "index": false },
+        { "path": "<PRODUCTS>/проекта моя ферма любимаяUntTests.xctest", "id": "8EF0FC8830BAEABF00CBD62D", "type": "wrapper.cfbundle", "index": false },
       ],
     },
   ],
   "targets": [
     {
-      "name": "Untitled Project 3",
+      "name": "проекта моя ферма любимая",
       "id": "000000000000000100000000",
-      "product": "Products/Untitled Project 3.app",
+      "product": "Products/проекта моя ферма любимая.app",
       "product-type": "application",
       "last-swift-migration": "27.2",
       "build-phases": [
@@ -75,13 +75,13 @@
         "TARGETED_DEVICE_FAMILY": "1,2,7",
       },
     }, {
-      "name": "Untitled Project 3UntTests",
+      "name": "проекта моя ферма любимаяUntTests",
       "id": "8EF0FC8730BAEABF00CBD62D",
-      "product": "Products/Untitled Project 3UntTests.xctest",
+      "product": "Products/проекта моя ферма любимаяUntTests.xctest",
       "product-type": "bundle.unit-test",
-      "test-host-target": "Untitled Project 3",
+      "test-host-target": "проекта моя ферма любимая",
       "dependencies": [
-        "Untitled Project 3",
+        "проекта моя ферма любимая",
       ],
       "build-phases": [
         "compile-sources",
@@ -104,7 +104,7 @@
         "SWIFT_UPCOMING_FEATURE_MEMBER_IMPORT_VISIBILITY": "YES",
         "SWIFT_VERSION": "5.0",
         "TARGETED_DEVICE_FAMILY": "1,2",
-        "TEST_HOST": "$(BUILT_PRODUCTS_DIR)/Untitled Project 3.app/$(BUNDLE_EXECUTABLE_FOLDER_PATH)/Untitled Project 3",
+        "TEST_HOST": "$(BUILT_PRODUCTS_DIR)/проекта моя ферма любимая.app/$(BUNDLE_EXECUTABLE_FOLDER_PATH)/проекта моя ферма любимая",
         "VALIDATE_PRODUCT[config=Release]": "YES",
       },
     },
